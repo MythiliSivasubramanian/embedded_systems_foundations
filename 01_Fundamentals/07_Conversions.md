@@ -9,6 +9,11 @@ This document currently covers hexadecimal (Base-16) and decimal (Base-10). Othe
   4. Hexadecimal subtraction
       - Using borrowing
       - Using Two's Complement
+  5. Binary number system
+      - Binary to Decimal
+      - Decimal to Binary
+      - Binary to Hexadecimal
+      - Binary addition
 
 ### 1. Understanding the Hexadecimal Number System:
 
@@ -259,7 +264,7 @@ Quick Summary of 2's Compliment:
 
 ---
 
-## 6. Hex ⇄ Binary Instant Conversion (The 4-Bit Nibble Trick)
+## Hex ⇄ Binary Instant Conversion (The 4-Bit Nibble Trick)
 
 Because `16 = 2⁴`, **every single hex digit maps cleanly to 4 binary bits (a nibble)**. You never need to convert through decimal!
 
@@ -293,3 +298,149 @@ Split the binary string into groups of 4 **starting from the right**. Pad the fa
 ### Binary/Hex Traps to Watch Out For
 * **Grouping from the left instead of the right:** Always count groups of 4 from the **rightmost** bit (LSB). Grouping `110110` from the left gives `1101` `1000` (`D8` — wrong!), whereas from the right it's `0011` `0110` (`36` — right!).
 * **Dropping middle zeros:** Every hex digit *must* expand to 4 full bits. `10` in hex is `0001 0000`, never `1 0`.
+
+### 5. Binary number system
+
+Binary is a number system with base 2. It uses only two digits 0 and 1. 
+
+**Binary place values:**
+Just as decimal uses powers of 10, binary uses powers of 2.
+
+|Position|	7|	6|	5|	4	|3	|2	|1	|0|
+|--------|---|---|---|----|---|---|---|-|
+|Power	|2⁷	|2⁶	|2⁵	|2⁴	|2³	|2²	|2¹	|2⁰|
+|Value	|128	|64	|32	|16	|8	|4	|2	|1|
+
+**Example:** Binary 1011 to Decimal:
+
+```text
+Expand it using place values:
+1011
+= (1 * 2³) + (0 * 2²)+ (1 * 2¹)	+ (1 * 2⁰)
+=1(8)+0(4)+1(2)+1(1)
+=8+0+2+1
+=11
+
+```
+Therefore 1011<sub>2</sub> is equal to 11<sub>10</sub>
+
+**Decimal to Binary:**
+Repeated division by 2
+To convert a decimal number into binary:
+1. Divide the decimal number by 2.
+2. Write down the remainder (0 or 1).
+3. Divide the quotient by 2 again.
+4. Continue until the quotient becomes 0.
+5. Read the remainders from bottom to top
+
+**Example:** Convert 13<sub>10</sub> to binary.
+
+Let's convert 13<sub>10</sub> into binary:
+
+|Division	|Quotient	|Remainder|
+|---------|---------|---------|
+|13 ÷ 2 |	6 |	1 |
+|6 ÷ 2  |	3	|0  |
+|3 ÷ 2  |	1	|1  |
+|1 ÷ 2  | 0	|1  |
+
+Now read the remainders from bottom to top, 1101 <sub>2</sub>. Therefore 13<sub>10</sub>  = 1101<sub>2</sub>.
+
+### Binary <-> Hexadecimal conversion:
+#### Binary to Hexadecimal:
+**Every 4 binary bits (one nibble) represent exactly one hexadecimal digit.** Why four bits? because 2<sup>4</sup> = 16.  A group of four bits can represent 16 different values, from 0 to 15. Hexadecimal also has 16 digits (0–9, A–F).
+
+|Binary	|Decimal	|Hex|
+|-------|---------|---|
+|0000	|0	|0|
+|0001	|1	|1|
+|0010	|2	|2|
+|0011	|3	|3|
+|0100	|4	|4|
+|0101	|5	|5|
+|0110	|6	|6|
+|0111	|7	|7|
+|1000	|8	|8|
+|1001	|9	|9|
+|1010	|10	|A|
+|1011	|11	|B|
+|1100	|12	|C|
+|1101	|13	|D|
+|1110	|14	|E|
+|1111	|15	|F|
+
+**Example:** Convert 11010110<sub>2</sub> to Hexadecimal.
+1. Divide into groups of four bits, starting from the right:  1101 0110
+2. Convert each group using the table : 
+    -   1101 : D
+    -   0110 : 6
+    
+Therefore  11010110<sub>2</sub> = D6<sub>16</sub>
+
+But what if we don't have groups of four? For example, 101101<sub>2</sub>.
+Here add leading zeros on the left until we have groups of four, ie, 0010 1101<sub>2</sub> and convert each group using the above table.
+  - 0010 : 2
+  - 1101 : D
+  
+Therefore, 0010 1101<sub>2</sub> = 2D<sub>16</sub>
+  
+### Hexadecimal -> Binary:
+Replace each hexadecimal digit with its 4-bit binary equivalent.
+**Example:** Convert A5<sub>16</sub> to Binary:
+Using the above table,
+- A : 1010
+- 5 : 0101
+
+Therefore, A5<sub>16</sub> = 10100101<sub>2</sub>.
+
+#### Binary addition:
+There are only four basic rules:
+|Addition	|Result|
+|---------|------|
+|0 + 0  |	0 |
+|0 + 1	| 1  |
+|1 + 0	| 1  |
+|1 + 1	|10 (write 0, carry 1)|
+
+**Example:**
+```text
+    101
+  + 011
+  -----
+   1000
+```
+#### Binary subtraction:
+There are four basic rules:
+|Subtraction	|Result|
+|-------------|------|
+|0 − 0|	0|
+|1 − 0|	1|
+|1 − 1|	0|
+|0 − 1|	Borrow -> 10 − 1 = 1|
+
+Here, 10 is binary for decimal 2.
+
+**Example:** 1010<sub>2</sub> - 0011<sub>2</sub>
+
+```text
+  Column:       4   3   2   1
+                1   0   1   0
+            -   0   0   1   1
+                -------------
+                0   1   1   1
+```
+
+Start from the right: 
+1.  Column 1: 0 - 1 is not possible. So borrow from column 2.
+    - Column 2: 1 becomes 0.
+    - Column 1: 0 becomes 10.
+    So now, in column 1, 10 - 1 = 1
+2.  Column 2: 0 - 1 is not possible without borrowing, but column 3 is also 0. So, Borrow from column 4 (the leftmost 1).
+    - Column 4 becomes 0.
+    - Column 3 receives the borrow and becomes 10.
+    - Column 3 now lends to column 2, so it becomes 1 (not 0).
+    - Column 2 becomes 10.. Now 10 - 1 = 1
+3.  Remaining columns
+    - Column 3: 1 - 0 = 1
+    - Column 4: 0 - 0 = 0
+4. Final Result is     0 1 1 1
